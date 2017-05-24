@@ -81,19 +81,6 @@ int main(int argc, char* argv[]) {
 > table has been created
 
 ***
-`Status Connect()`
-
-**Description**
-
-> Connect the Zeppelin cluster
-
-**Parameters**
-
-**Return Value**
-
-> Status::OK if success
-
-***
 `Status Set(const std::string& key, const std::string& value, int32_t ttl = -1);`
 
 **Description**
