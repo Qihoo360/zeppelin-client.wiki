@@ -162,9 +162,24 @@ int main(int argc, char* argv[]) {
 
 
 ## Interface
-
 ***
-`Client(const std::string& ip, const int port, const std::string& table);`
+`explicit Client(const Options& options, const std::string& table);`
+
+``` C++
+struct Options {
+  // How many milliseconds to wait for a response
+  // before returning an error from a zeppelin operation. 0 means no limit
+  // Default 1000
+  int op_timeout;
+
+  // meta address collection
+  std::vector<Node> meta_addr;
+
+  Options()
+    : op_timeout(1000) {
+      }
+};
+```
 
 **Description**
 
@@ -172,9 +187,7 @@ int main(int argc, char* argv[]) {
 
 **Parameters**
 
-> ip: One of Zeppelin Meta Server ip
->
-> port: One of Zeppelin Meta Server port
+> Option: Init option
 >
 > table: table name
 
