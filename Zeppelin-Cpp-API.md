@@ -149,6 +149,7 @@ int main(int argc, char* argv[]) {
   sleep(10);
 
   delete client;
+  return  0;
 }
 
 ```
