@@ -218,10 +218,6 @@ struct Options {
 
 > Status::OK if success
 
-**Required**
-
-> Client already Connect with the cluster
-
 
 ***
 `Status Get(const std::string& key, std::string* value);`
@@ -240,9 +236,7 @@ struct Options {
 
 > Status::OK if success， Status::NotFound if not exist
 
-**Required**
 
-> Client already Connect with the cluster
 
 ***
 
@@ -260,9 +254,23 @@ struct Options {
 
 > Status::OK if succes
 
-**Required**
+***
 
-> Client already Connect with the cluster
+`Status Mget(const std::vector<std::string>& keys, std::map<std::string, std::string>* values);`
+
+**Description**
+
+> mget keys value from Zeppelin
+
+**Parameters**
+
+> keys: 
+
+**Return Value**
+
+> Status::OK if succes
+> value will be empty string when the corresponding key does't exist
+
 
 ## Async Interface
 ***
@@ -289,7 +297,3 @@ struct Options {
 **Return Value**
 
 > Status::OK if succes
-
-**Required**
-
-> Client already Connect with the cluster
