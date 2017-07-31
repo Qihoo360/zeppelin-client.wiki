@@ -21,15 +21,24 @@ make
 #include <string>
 #include <iostream>
 #include "include/zp_client.h"
+void usage() {
+  std::cout << "usage:\n"
+            << "      zp_timeout host port table timeout\n";
+}
 
 int main(int argc, char* argv[]) {
   // Create client with ip, port and table name, the table must be already exist, you may create table by zp_manager first
-  libzp::Client* client = new libzp::Client(argv[1], atoi(argv[2]), "test");
-  
+  libzp::Options opt;
+  opt.op_timeout = atoi(argv[4]);
+  opt.meta_addr.push_back(libzp::Node(argv[1], atoi(argv[2])));
+
+  libzp::Client* client = new libzp::Client(opt, argv[3]);
   // Set key value
   s = client->Set("key", "value");
   if (!s.ok()) {
+    usage();
     std::cout << s.ToString() << std::endl;
+    return -1;
   } else {
     std::cout << "set ok" << std::endl;
   }
