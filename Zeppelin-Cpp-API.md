@@ -1,4 +1,9 @@
 ## 使用
+下载并进入zeppelin目录：
+```
+git submodule init
+git submodule update
+```
 
 进入libzp/libzp，编译：
 
