@@ -66,7 +66,7 @@ var_dump($ret);
 ## Interface
 
 ***
-`Zeppelin("ip:port;[ip:port ...]", table_name, [timeout]);`
+`Zeppelin(ip:port;[ip:port ...], table_name, [timeout]);`
 
 **Description**
 
@@ -121,7 +121,7 @@ var_dump($ret);
 > return VALUE if success， return FALSE if not exist
 
 ***
-`Mget("key");`
+`Mget(key[key ...]);`
 
 **Description**
 
