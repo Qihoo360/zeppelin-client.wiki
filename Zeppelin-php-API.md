@@ -3,10 +3,7 @@
 ```php
 <?php
 
-$zp = new Zeppelin("127.0.0.1:9221", "test1");
-
-// Options
-// $zp_options = new Zeppelin("127.0.0.1:9801;127.0.0.1:9802", "options_test", $timeout);
+$zp_options = new Zeppelin("127.0.0.1:9801;127.0.0.1:9802", "options_test", $timeout);
 
 $times = 10000000;
 while($times--) {
