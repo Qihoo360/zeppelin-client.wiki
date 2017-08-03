@@ -3,7 +3,11 @@
 ```php
 <?php
 
-$zp = new Zeppelin("127.0.0.1", 9221, "test1");
+$zp = new Zeppelin("127.0.0.1:9221", "test1");
+
+// Options
+// $zp_options = new Zeppelin("127.0.0.1:9801;127.0.0.1:9802", "options_test", $timeout);
+
 $times = 10000000;
 while($times--) {
   $num = rand(10, 1000);
@@ -30,8 +34,29 @@ while($times--) {
     var_dump($val);
     break;
   }
-
 }
+
+// mget
+$times = 5;
+while ($times--) {
+  $ret = $zp_mget->Set("mget_key_".$times, "mget_value_".$times);
+  if ($ret == false) {
+    echo "Set Error". PHP_EOL;
+    break;
+  }
+}
+
+$times = 5;
+$keys = array();
+while ($times--) {
+  array_push($keys, "mget_key_".$times);
+}
+var_dump($keys);
+$ret = $zp_mget->Mget($keys);
+if ($ret == false) {
+  echo "Mget Error". PHP_EOL;
+}
+var_dump($ret);
 ```
 
 
@@ -41,7 +66,7 @@ while($times--) {
 ## Interface
 
 ***
-`Zeppelin("127.0.0.1", 9221, "table_name");`
+`Zeppelin("ip:port;[ip:port ...]", table_name, [timeout]);`
 
 **Description**
 
@@ -54,6 +79,8 @@ while($times--) {
 > port: One of Zeppelin Meta Server port
 >
 > table: table name
+>
+> timeout: connection timeout
 
 **Return Value**
 
@@ -87,15 +114,28 @@ while($times--) {
 
 **Parameters**
 
-> key: 
+> key:
 
 **Return Value**
 
 > return VALUE if success， return FALSE if not exist
 
+***
+`Mget("key");`
+
+**Description**
+
+> Get the values of all specified keys.
+
+**Parameters**
+
+> keys: 
+
+**Return Value**
+
+> return VALUES if success， return FALSE if not exist
 
 ***
-
 `Delete("key");`
 
 **Description**
