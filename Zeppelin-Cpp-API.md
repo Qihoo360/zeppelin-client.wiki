@@ -155,7 +155,7 @@ int main(int argc, char* argv[]) {
 ### Interface
 ***
 
-> explicit Client(const Options& options, const std::string& table);
+> Client(const Options& options, const std::string& table);
 
 ``` cpp
 struct Options {
@@ -191,14 +191,13 @@ struct Options {
 
 >table has been created
 
-
 ***
 >Status Set(const std::string& key, const std::string& value, int32_t ttl = -1);
 
 
 ##### Description
 
->Set key value into Zeppelin，add if already exist and modify if not
+>Set key value into Zeppelin，add if already exist and modify if not. However if the key contains the {...} pattern, only the part between { and } is hashed. This may be useful in the future to force certain keys to be in the same partition.
 
 ##### Parameters
 
@@ -284,3 +283,21 @@ struct Options {
 ##### Return Value
 
 > Status::OK if succes
+
+### Table Store Interface
+
+`Status PutRow(const std::string primary_key, const std::map<std::string, std::string> columns);`
+> Put a new row or update a existing row.
+- primary_key: Row's primary key
+- columns: column's key and its value
+
+`Status GetRow(const std::string& primary_key, const std::vector<std::string> col_to_get, std::map<std::string, std::string>* columns);`
+> Get specific row by primary key
+- primary_key: Row's primary key
+- col_to_get: Get all columns if col_to_get is empty
+- columns: results
+
+`Status DeleteRow(const std::string primary_key, const std::vector<std::string> col_to_delete);`
+> Delete specific columns in a row, or the row itself.
+- primary_key: Row's primary key
+- col_to_delete: Delete the row if col_to_delete is empty
