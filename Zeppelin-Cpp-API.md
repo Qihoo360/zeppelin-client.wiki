@@ -245,7 +245,7 @@ struct Options {
 > Status::OK if succes
 
 ***** 
-> Status Mget(const std::vector<std::string>& keys, std::map<std::string, std::string>* values);
+> Status Mget(const std::vector< std::string>& keys, std::map<std::string, std::string>* values);
 
 ##### Description
 
